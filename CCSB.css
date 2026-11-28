@@ -315,7 +315,7 @@ html { background-color: #EDE9E3; }
     width: 100%;
     height: 100vh;
     height: 100svh; /* soporta barras de navegador móviles */
-    background-image: url('foto0.jpg?v=5');
+    background-image: url('foto0.jpg?v=9');
     background-size: cover;
     background-position: center 25%;
     background-repeat: no-repeat;
@@ -3798,3 +3798,89 @@ html body .content .fl-br2.fl-chico { width: clamp(105px, 29vw, 200px); }
 html body .content .fl-br2.fl-lazo { width: clamp(110px, 31vw, 210px); }
 html body .content > .countdown-section.tono-oscuro { padding-bottom: 9.5rem !important; }
 html body .itinerario-section, html body .gifts-section { padding-bottom: 6.4rem !important; }
+
+/* Pie: texto arriba y foto de la pareja como parte inferior */
+html body .footer { padding-bottom: 0 !important; overflow: hidden; }
+html body .footer .foto-pie { margin: 2.2rem 0 0; padding: 0; position: relative; z-index: 1; line-height: 0; }
+html body .footer .foto-pie img { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); }
+html body .footer .foto-pie { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+html body .footer .foto-pie img { max-width: 100%; }
+@media (min-width: 769px) { html body .footer .foto-pie img { max-width: 720px; } }
+html body .rsvp-section .whatsapp-icon, html body .rsvp-section .whatsapp-icon::before, html body .rsvp-section .whatsapp-icon::after,
+html body .rsvp-section .rsvp-img { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+html body .rsvp-section .whatsapp-icon::before, html body .rsvp-section .whatsapp-icon::after { content: none !important; }
+
+/* Última sección: la foto ES la sección, con "Carlos & Valeria" encima */
+html body .footer.footer-foto {
+    position: relative; overflow: hidden; display: flex; align-items: flex-start; justify-content: center;
+    min-height: min(135vw, 100svh); padding: 3rem 1.2rem 0 !important; border-top: 0 !important;
+    background: #2a2f38 url('foto-pie.jpg?v=9') center 70% / cover no-repeat !important;
+}
+html body .footer.footer-foto::before {
+    content: ''; display: block !important; opacity: 1 !important; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(18, 32, 55, .62) 0%, rgba(18, 32, 55, .25) 32%, rgba(18, 32, 55, 0) 50%) !important;
+}
+html body .footer.footer-foto .footer-content { position: relative; z-index: 2; }
+html body .footer.footer-foto .footer-content p,
+html body .footer.footer-foto .footer-date { color: #EAF2FB !important; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+html body .footer.footer-foto .footer-content h3 { color: #FFFFFF !important; text-shadow: 0 2px 12px rgba(0,0,0,.5) !important; }
+html body .footer.footer-foto .fl-pie { filter: drop-shadow(0 3px 8px rgba(0,0,0,.35)); }
+@media (min-width: 769px) { html body .footer.footer-foto { min-height: 100vh; background-position: center 65% !important; } }
+/* ajuste: texto arriba sobre degradado, foto completa abajo dentro de la misma sección */
+html body .footer.footer-foto {
+    --th: 250px;
+    min-height: calc(129.7vw + var(--th)); align-items: flex-start; padding-top: 2.4rem !important;
+    background: #E7F0FA url('foto-pie.jpg?v=9') center bottom / 100% auto no-repeat !important;
+}
+html body .footer.footer-foto::before {
+    background: linear-gradient(180deg, #E7F0FA 0, #E7F0FA var(--th), rgba(231, 240, 250, 0) calc(var(--th) + 110px)) !important;
+}
+html body .footer.footer-foto .footer-content p,
+html body .footer.footer-foto .footer-date { color: #4A74A6 !important; text-shadow: none; }
+html body .footer.footer-foto .footer-content h3 { color: #2F5C8F !important; text-shadow: none !important; }
+@media (min-width: 769px) {
+    html body .footer.footer-foto { min-height: 100vh; background-size: auto calc(100vh - var(--th)) !important; }
+}
+/* Última sección: solo la foto, texto blanco en la parte inferior */
+html body .footer.footer-foto {
+    min-height: 129.7vw; align-items: flex-end; padding: 0 1.2rem 2.2rem !important;
+    background: #222 url('foto-pie.jpg?v=9') center bottom / cover no-repeat !important;
+}
+html body .footer.footer-foto::before {
+    background: linear-gradient(0deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 22%, rgba(0,0,0,0) 42%) !important;
+}
+html body .footer.footer-foto .footer-content p,
+html body .footer.footer-foto .footer-date { color: #F2F2F2 !important; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+html body .footer.footer-foto .footer-content h3 { color: #FFFFFF !important; text-shadow: 0 2px 12px rgba(0,0,0,.55) !important; }
+@media (min-width: 769px) {
+    html body .footer.footer-foto { min-height: 100vh; background-size: cover !important; background-position: center 40% !important; }
+}
+html body .guest-pases { margin: 1.1rem auto 0; font-family: 'Cormorant Garamond', 'EB Garamond', serif; font-style: italic;
+    font-size: 1.12rem; color: var(--az-osc); letter-spacing: .02em; }
+html body .guest-pases b { font-style: normal; font-family: 'Bodoni Moda', serif; font-size: 1.25rem; color: var(--az-medio); }
+
+/* Tarjeta de invitado: diseño "sello de cera" */
+html body .guest-section.pase-sello {
+    position: relative; max-width: 380px; margin: 74px auto 10px !important; padding: 72px 26px 30px !important;
+    background: #FFFFFF !important; border-radius: 6px !important; border: 0 !important; text-align: center;
+    outline: 1px solid #C9DCF1; outline-offset: -10px; box-shadow: 0 18px 34px -18px rgba(47, 92, 143, .55) !important;
+}
+html body .pase-sello .pase-sello-img { position: absolute; left: 50%; top: -52px; width: 108px; margin-left: -54px;
+    filter: drop-shadow(0 8px 10px rgba(20, 40, 80, .3)); }
+html body .pase-sello .guest-title { font-family: 'Pinyon Script', 'Great Vibes', cursive !important; font-size: 2.7rem !important;
+    color: #2F5C8F !important; margin: 0 0 1rem !important; line-height: 1.05; }
+html body .pase-sello .guest-greeting { display: flex; flex-direction: column; gap: .35rem; align-items: center; }
+html body .pase-sello .guest-name { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important;
+    font-family: 'Bodoni Moda', serif !important; font-size: .95rem !important; letter-spacing: .18em; text-transform: uppercase; color: #24456B !important; }
+html body .pase-orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 1.1rem 0 .9rem; }
+html body .pase-orn i { width: 70px; height: 1px; background: #9CC0E6; }
+html body .pase-orn b { width: 7px; height: 7px; background: #C9A55C; transform: rotate(45deg); }
+html body .pase-num { font-family: 'Bodoni Moda', serif; color: #2F5C8F; }
+html body .pase-num span { display: block; font-size: 2.9rem; line-height: 1.05; }
+html body .pase-num small { display: block; font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; color: #4A74A6; }
+html body .pase-sello .guest-pases { margin-top: .7rem; font-size: 1.05rem; color: #4A74A6; }
+html body .pase-sello .guest-badge, html body .pase-sello .guest-subtitle { display: none !important; }
+html body .pase-sello .pase-sello-img { clip-path: ellipse(48% 46% at 50% 49%); }
+html body .pase-sello .pase-sello-img { clip-path: circle(43% at 50% 48%); }
+html body .pase-sello .pase-sello-img { clip-path: circle(42.5% at 50% 46%); }

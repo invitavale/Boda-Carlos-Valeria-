@@ -518,6 +518,8 @@ function showToast(title, message) {
 // Formatos soportados:
 //   ?invitados=Juan Arias,Yerianny Arias,Valery Arias
 //   ?familia=Arias
+//   &g=f       (para escribir "¡Bienvenida!" cuando es una sola mujer)
+//   &pases=2   (cupos de la invitación, de 1 a 4; si no se indica, se usan los nombres)
 function initializeGuestGreeting() {
     const params = new URLSearchParams(window.location.search);
     const invitadosParam = params.get('invitados');
@@ -562,6 +564,26 @@ function initializeGuestGreeting() {
         nameSpan.textContent = name;
         greeting.appendChild(nameSpan);
     });
+
+    // Cupos: "Esta invitación es válida para N persona(s)" (máximo 4)
+    const pasesEl = document.getElementById('guestPases');
+    if (pasesEl) {
+        let pases = parseInt(params.get('pases'), 10);
+        if (!pases || pases < 1) pases = invitadosParam ? names.length : 1;
+        pases = Math.min(4, pases);
+        badge.textContent = pases;
+        pasesEl.textContent = 'Esta invitación es válida para ' + pases + ' ' + (pases === 1 ? 'persona' : 'personas');
+        pasesEl.style.display = 'block';
+        const num = document.getElementById('pasesNum'), txt = document.getElementById('pasesTxt');
+        if (num) num.textContent = pases;
+        if (txt) txt.textContent = pases === 1 ? 'lugar reservado' : 'lugares reservados';
+        // Título: plural para varias personas o familia; &g=f para "Bienvenida"
+        const title = document.getElementById('guestTitle');
+        if (title) {
+            const g = (params.get('g') || '').toLowerCase();
+            title.textContent = (names.length > 1 || familiaParam || pases > 1) ? '¡Bienvenidos!' : (g === 'f' ? '¡Bienvenida!' : '¡Bienvenido!');
+        }
+    }
 
     section.style.display = 'block';
 }
