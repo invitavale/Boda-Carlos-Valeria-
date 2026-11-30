@@ -3884,3 +3884,16 @@ html body .pase-sello .guest-badge, html body .pase-sello .guest-subtitle { disp
 html body .pase-sello .pase-sello-img { clip-path: ellipse(48% 46% at 50% 49%); }
 html body .pase-sello .pase-sello-img { clip-path: circle(43% at 50% 48%); }
 html body .pase-sello .pase-sello-img { clip-path: circle(42.5% at 50% 46%); }
+
+/* Collage B/N debajo de Regalo: se ve completo, sin recortes */
+html body .foto-banda.foto-collage { padding: 1.2rem 14px !important; background: #FFFFFF !important; }
+html body .foto-banda.foto-collage img { width: 100%; max-width: 760px; height: auto !important; max-height: none !important;
+    object-fit: contain !important; margin: 0 auto; }
+
+/* Pie sin foto */
+html body .footer.footer-sin-foto { background: #FFFFFF !important; background-image: none !important;
+    padding: 3rem 1.2rem 3.2rem !important; min-height: 0 !important; display: block; text-align: center; }
+html body .footer.footer-sin-foto::before { content: none !important; }
+html body .footer.footer-sin-foto .footer-content p,
+html body .footer.footer-sin-foto .footer-date { color: #4A74A6 !important; text-shadow: none !important; }
+html body .footer.footer-sin-foto .footer-content h3 { color: #2F5C8F !important; text-shadow: none !important; }
