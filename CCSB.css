@@ -3897,3 +3897,13 @@ html body .footer.footer-sin-foto::before { content: none !important; }
 html body .footer.footer-sin-foto .footer-content p,
 html body .footer.footer-sin-foto .footer-date { color: #4A74A6 !important; text-shadow: none !important; }
 html body .footer.footer-sin-foto .footer-content h3 { color: #2F5C8F !important; text-shadow: none !important; }
+
+/* Pie con flores: fondo azul suave, guirnalda al centro y ramos en las esquinas inferiores */
+html body .footer.footer-flores { background: linear-gradient(180deg, #EAF3FC 0%, #D3E5F7 100%) !important; background-image: linear-gradient(180deg, #EAF3FC 0%, #D3E5F7 100%) !important;
+    padding: 2.4rem 1.2rem 6.2rem !important; min-height: 0 !important; display: block; text-align: center; position: relative; overflow: hidden; }
+html body .footer.footer-flores::before { content: none !important; }
+html body .footer.footer-flores .fl-pie { width: min(70%, 320px); margin: 0 auto 1.2rem; }
+html body .footer.footer-flores .footer-content { position: relative; z-index: 4; }
+html body .footer.footer-flores .footer-content p,
+html body .footer.footer-flores .footer-date { color: #4A74A6 !important; text-shadow: none !important; }
+html body .footer.footer-flores .footer-content h3 { color: #2F5C8F !important; text-shadow: none !important; }
