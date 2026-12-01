@@ -157,8 +157,8 @@
     window.closeGiftModal = closeGiftModal;
     window.showGifts = openGiftModal; // compatibilidad con onclick="showGifts()"
     /* ----- Código de vestimenta (imagen flotante) ----- */
-    const DRESS_IMG = 'codigo-vestimenta.jpg?v=6';
-    const DRESS_IMG_MOVIL = 'codigo-vestimenta-movil.jpg?v=6';
+    const DRESS_IMG = 'codigo-vestimenta.jpg?v=7';
+    const DRESS_IMG_MOVIL = 'codigo-vestimenta-movil.jpg?v=7';
 
     function buildDress() {
         if (document.getElementById('rgDressOverlay')) return;
@@ -167,7 +167,7 @@
               '<div class="rg-sheet rg-dress">' +
                 '<button type="button" class="rg-close" aria-label="Cerrar">&times;</button>' +
                 '<picture><source media="(max-width: 640px)" srcset="' + DRESS_IMG_MOVIL + '">' +
-                '<img src="' + DRESS_IMG + '" alt="Paleta de colores, vestimenta formal. Tonos sugeridos: rosa pastel, rosa empolvado, amarillo pastel, amarillo suave, negro clásico, beige, arena y rosado claro." loading="lazy"></picture>' +
+                '<img src="' + DRESS_IMG + '" alt="Paleta de colores, vestimenta formal. Tonos sugeridos: sage green, olive green, terracotta, burnt orange, camel, chocolate, rosa pastel, rosa vino y crema." loading="lazy"></picture>' +
               '</div>' +
             '</div>');
         const o = document.getElementById('rgDressOverlay');
