@@ -559,15 +559,34 @@
         <div class="countdown-section tono-oscuro">
             <img class="fl fl-tl" src="iconos/flores2/esq-a.webp" alt="" aria-hidden="true">
             <img class="fl fl-br2" src="iconos/flores2/esq-a.webp" alt="" aria-hidden="true">
-            <div id="guestSection" class="guest-section pase-sello" style="display:none;">
-                <img class="pase-sello-img" src="iconos/sello-cv.webp?v=2" alt="" aria-hidden="true">
+            <!-- Pase de invitado en forma de ticket (los nombres vienen del enlace) -->
+            <div id="guestSection" class="guest-section pase-ticket" style="display:none;">
+                <img class="tk-sello" src="iconos/sello-cv.webp?v=2" alt="" aria-hidden="true">
+                <div class="tk-main">
+                    <p class="tk-kicker">Pase de entrada</p>
+                    <h2 id="guestTitle" class="tk-title">¡Bienvenidos!</h2>
+                    <div class="tk-orn" aria-hidden="true"><i></i><b></b><i></i></div>
+                    <p class="tk-para">Este pase es para</p>
+                    <div id="guestGreeting" class="guest-greeting tk-names"></div>
+                    <div class="tk-info">
+                        <div><small>Fecha</small><span>31 ENE<br>2027</span></div>
+                        <div><small>Hora</small><span>2:00<br>PM</span></div>
+                        <div><small>Lugar</small><span>La Gran<br>Bendición</span></div>
+                    </div>
+                    <span class="tk-perf" aria-hidden="true"></span>
+                </div>
+                <div class="tk-stub">
+                    <div class="tk-adm">
+                        <small>Admite</small>
+                        <div class="pase-num"><span id="pasesNum">1</span><small id="pasesTxt">lugar reservado</small></div>
+                        <div id="pasesSeats" class="tk-seats" aria-hidden="true"></div>
+                    </div>
+                    <div class="tk-code" aria-hidden="true"><div class="tk-bars"></div><small>CV · 310127</small></div>
+                </div>
                 <div id="guestBadge" class="guest-badge" hidden>0</div>
-                <h2 id="guestTitle" class="guest-title">¡Bienvenidos!</h2>
                 <p id="guestSubtitle" class="guest-subtitle" style="display:none;"></p>
-                <div id="guestGreeting" class="guest-greeting"></div>
-                <div class="pase-orn" aria-hidden="true"><i></i><b></b><i></i></div>
-                <div class="pase-num"><span id="pasesNum">1</span><small id="pasesTxt">lugar reservado</small></div>
                 <p id="guestPases" class="guest-pases" style="display:none;"></p>
+                <p class="tk-note">Presenta este pase el día de la boda</p>
             </div>
             <h2 class="section-title faltan-titulo">Faltan</h2>
             <div class="countdown-container">

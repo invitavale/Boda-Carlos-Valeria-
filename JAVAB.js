@@ -577,6 +577,9 @@ function initializeGuestGreeting() {
         const num = document.getElementById('pasesNum'), txt = document.getElementById('pasesTxt');
         if (num) num.textContent = pases;
         if (txt) txt.textContent = pases === 1 ? 'lugar reservado' : 'lugares reservados';
+        const seats = document.getElementById('pasesSeats');
+        if (seats) seats.innerHTML = [1, 2, 3, 4]
+            .map(i => '<i class="' + (i <= pases ? 'on' : '') + '"></i>').join('');
         // Título: plural para varias personas o familia; &g=f para "Bienvenida"
         const title = document.getElementById('guestTitle');
         if (title) {

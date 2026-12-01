@@ -3907,3 +3907,63 @@ html body .footer.footer-flores .footer-content { position: relative; z-index: 4
 html body .footer.footer-flores .footer-content p,
 html body .footer.footer-flores .footer-date { color: #4A74A6 !important; text-shadow: none !important; }
 html body .footer.footer-flores .footer-content h3 { color: #2F5C8F !important; text-shadow: none !important; }
+
+/* =========================================================
+   Pase de invitado en forma de TICKET
+   (los nombres llegan por el enlace: ?invitados=... / ?familia=... &pases=N)
+   ========================================================= */
+html body .guest-section.pase-ticket {
+    position: relative; max-width: 360px; margin: 64px auto 26px !important; padding: 0 !important;
+    background: none !important; border: 0 !important; box-shadow: none !important; text-align: center;
+    filter: drop-shadow(0 18px 22px rgba(15, 35, 70, .38));
+}
+html body .pase-ticket .tk-sello { position: absolute; z-index: 6; left: 50%; top: -50px; width: 104px; margin-left: -52px;
+    filter: drop-shadow(0 8px 10px rgba(20, 40, 80, .3)); }
+html body .pase-ticket .tk-main,
+html body .pase-ticket .tk-stub { position: relative; background: #FFFFFF; }
+html body .pase-ticket .tk-main {
+    border-radius: 14px 14px 0 0; padding: 66px 22px 20px;
+    -webkit-mask: radial-gradient(circle 14px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 14px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+html body .pase-ticket .tk-main::before { content: ""; position: absolute; inset: 9px 9px 0; border: 1px solid #DCEBFA;
+    border-bottom: 0; border-radius: 9px 9px 0 0; pointer-events: none; }
+html body .pase-ticket .tk-perf { position: absolute; left: 22px; right: 22px; bottom: 0; border-top: 2px dashed #C9DCF1; }
+html body .pase-ticket .tk-stub {
+    border-radius: 0 0 14px 14px; padding: 18px 22px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    -webkit-mask: radial-gradient(circle 14px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 14px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 14px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle 14px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+html body .pase-ticket .tk-kicker { font-family: 'Bodoni Moda', serif; font-size: .62rem; letter-spacing: .42em; text-transform: uppercase; color: #4A74A6; margin: 0; }
+html body .pase-ticket .tk-title { font-family: 'Pinyon Script', 'Great Vibes', cursive !important; font-size: 2.5rem !important;
+    line-height: 1.15; margin: 4px 0 0 !important; color: #2F5C8F !important; font-weight: 400 !important; }
+html body .pase-ticket .tk-orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 12px; }
+html body .pase-ticket .tk-orn i { width: 60px; height: 1px; background: #9CC0E6; }
+html body .pase-ticket .tk-orn b { width: 7px; height: 7px; background: #C9A55C; transform: rotate(45deg); }
+html body .pase-ticket .tk-para { font-family: 'Cormorant Garamond', serif; font-style: italic; color: #4A74A6; font-size: 1.02rem; margin: 0 0 6px; }
+html body .pase-ticket .tk-names { display: flex; flex-direction: column; gap: 2px; align-items: center; }
+html body .pase-ticket .guest-name { font-family: 'Bodoni Moda', serif !important; font-size: 1.2rem !important; color: #2F5C8F !important;
+    background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+html body .pase-ticket .tk-info { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; padding-top: 12px; border-top: 1px solid #DCEBFA; }
+html body .pase-ticket .tk-info div { padding: 0 4px; }
+html body .pase-ticket .tk-info div + div { border-left: 1px solid #DCEBFA; }
+html body .pase-ticket .tk-info small { display: block; font-family: 'Bodoni Moda', serif; font-size: .55rem; letter-spacing: .25em; text-transform: uppercase; color: #7FA3CB; }
+html body .pase-ticket .tk-info span { display: block; font-family: 'Bodoni Moda', serif; font-size: .88rem; line-height: 1.2; margin-top: 3px; color: #2F5C8F; }
+html body .pase-ticket .tk-adm { text-align: left; }
+html body .pase-ticket .tk-adm > small { display: block; font-family: 'Bodoni Moda', serif; font-size: .55rem; letter-spacing: .3em; text-transform: uppercase; color: #7FA3CB; }
+html body .pase-ticket .pase-num span { font-family: 'Bodoni Moda', serif; font-size: 2.5rem; line-height: 1; color: #2F5C8F; display: block; }
+html body .pase-ticket .pase-num small { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: .98rem;
+    letter-spacing: 0; text-transform: none; color: #4A74A6; }
+html body .pase-ticket .tk-seats { display: flex; gap: 6px; margin-top: 6px; }
+html body .pase-ticket .tk-seats i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #9CC0E6; }
+html body .pase-ticket .tk-seats i.on { background: #5D8CC2; border-color: #5D8CC2; }
+html body .pase-ticket .tk-code { text-align: right; }
+html body .pase-ticket .tk-bars { height: 44px; width: 100px; margin-left: auto; border-radius: 2px;
+    background: repeating-linear-gradient(90deg, #2F5C8F 0 2px, #fff 2px 4px, #2F5C8F 4px 5px, #fff 5px 8px, #2F5C8F 8px 11px, #fff 11px 12px); }
+html body .pase-ticket .tk-code small { display: block; font-family: ui-monospace, Menlo, monospace; font-size: .6rem; letter-spacing: .15em; color: #7FA3CB; margin-top: 4px; }
+html body .pase-ticket .tk-note { margin: 16px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: #4A74A6; }
+html body .pase-ticket .guest-badge, html body .pase-ticket .guest-subtitle, html body .pase-ticket .guest-pases { display: none !important; }
