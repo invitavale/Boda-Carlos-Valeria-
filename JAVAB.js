@@ -520,8 +520,45 @@ function showToast(title, message) {
 //   ?familia=Arias
 //   &g=f       (para escribir "¡Bienvenida!" cuando es una sola mujer)
 //   &pases=2   (cupos de la invitación, de 1 a 4; si no se indica, se usan los nombres)
+// Enlaces del panel de Invitavale: ?i=CODIGO
+// El nombre y los pases se leen de Supabase (panel de invitados) y se pintan
+// en el ticket con la misma lógica de ?invitados= / ?pases=.
+const IV_SB_URL = 'https://nsujtmfmyoeibbvwkzez.supabase.co';
+const IV_SB_KEY = 'sb_publishable_vngm39TRXt50jchjL2_gGQ_kZIl_n_P';
+const IV_EVENTO = 'boda-de-carlos-valeria';
+
+function ivRpc(fn, args) {
+    return fetch(IV_SB_URL + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        headers: { apikey: IV_SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(args)
+    }).then(r => r.ok ? r.json() : null);
+}
+
+function ivNombreBonito(n) {
+    return String(n || '').trim().toLowerCase().replace(/(^|[\s.-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+}
+
 function initializeGuestGreeting() {
-    const params = new URLSearchParams(window.location.search);
+    const codigo = new URLSearchParams(window.location.search).get('i');
+    if (!codigo) return initializeGuestGreetingDesde(new URLSearchParams(window.location.search));
+    ivRpc('rsvp_get_invitado', { p_event: IV_EVENTO, p_codigo: codigo })
+        .then(inv => {
+            if (!inv || !inv.nombre) return;
+            const miembros = (inv.miembros || []).map(m => m.nombre).filter(Boolean);
+            const nombres = (miembros.length ? miembros : String(inv.nombre).split(/\s*(?:,|\sy\s|&)\s*/i))
+                .map(ivNombreBonito).filter(Boolean);
+            const p = new URLSearchParams();
+            p.set('invitados', nombres.join(','));
+            if (inv.pases) p.set('pases', inv.pases);
+            initializeGuestGreetingDesde(p);
+        })
+        .catch(() => {});
+    // "Quién vio la invitación" en el panel
+    ivRpc('rsvp_registrar_vista', { p_event: IV_EVENTO, p_codigo: codigo, p_dispositivo: navigator.userAgent }).catch(() => {});
+}
+
+function initializeGuestGreetingDesde(params) {
     const invitadosParam = params.get('invitados');
     const familiaParam = params.get('familia');
 
