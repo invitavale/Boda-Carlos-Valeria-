@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://www.google.com">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=50">
+    <link rel="stylesheet" href="CCSB.css?v=51">
     <link rel="stylesheet" href="regalo-modal.css?v=9">
         <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
@@ -471,7 +471,7 @@
         @media (prefers-reduced-motion: reduce) { .tinta { display: none; } .intro-overlay.is-ready .sello { animation: none; } }
     </style>
 </head>
-<body>
+<body data-iv-evento="boda-de-carlos-valeria" data-iv-fecha="2027-01-31T14:00:00-04:00">
     <!-- Intro: sobre de dos puertas (tocar para abrir; arranca la música) -->
     <div id="introOverlay" class="intro-overlay" role="button" aria-label="Toca para abrir la invitación">
         <div class="puerta puerta-izq"><img src="puerta-izq.jpg?v=4" alt=""></div>
@@ -766,7 +766,9 @@
                     <img src="iconos/nuevo/sobre.webp" alt="Confirmar asistencia" class="theme-icon-img rsvp-img insp-fijo">
                 </div>
 
-                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar Asistencia</button>
+                <!-- Confirmación conectada al panel de Invitavale (se dibuja con invitavale-rsvp.js) -->
+                <div id="iv-rsvp" data-gracias="¡Gracias por confirmar!" data-gracias-no="Gracias por avisarnos"
+                     data-extrano="Te vamos a extrañar." data-placeholder="Escríbeles un mensaje a Carlos y Valeria (opcional)"></div>
             </div>
         </section>
 
@@ -810,7 +812,8 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=39" defer></script>
+        <script src="https://invitavale.com/Administraci-n/assets/invitavale-rsvp.js" defer></script>
+        <script src="JAVAB.js?v=40" defer></script>
         <script src="regalo-modal.js?v=9" defer></script>
 </body>
 </html>

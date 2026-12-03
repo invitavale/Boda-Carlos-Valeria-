@@ -693,7 +693,7 @@ html { background-color: #EDE9E3; }
 .carousel-btn,
 .party-card button,
 .gifts-container button,
-.rsvp-container button {
+.rsvp-container .btn-wedding {
     border-radius: 9999px !important;
     background: linear-gradient(90deg, #778AA9 0%, #AEBCD3 100%) !important;
     color: #212B3A !important;
@@ -715,7 +715,7 @@ html { background-color: #EDE9E3; }
 .carousel-btn:hover,
 .party-card button:hover,
 .gifts-container button:hover,
-.rsvp-container button:hover {
+.rsvp-container .btn-wedding:hover {
     box-shadow: 0 8px 32px -8px #C8A45D88;
     transform: translateY(-2px) scale(1.03);
 }
@@ -3967,3 +3967,36 @@ html body .pase-ticket .tk-bars { height: 44px; width: 100px; margin-left: auto;
 html body .pase-ticket .tk-code small { display: block; font-family: ui-monospace, Menlo, monospace; font-size: .6rem; letter-spacing: .15em; color: #7FA3CB; margin-top: 4px; }
 html body .pase-ticket .tk-note { margin: 16px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: #4A74A6; }
 html body .pase-ticket .guest-badge, html body .pase-ticket .guest-subtitle, html body .pase-ticket .guest-pases { display: none !important; }
+
+
+/* ===== Confirmación de asistencia (panel Invitavale) ===== */
+#iv-rsvp {
+    order: 3;
+    width: 100%;
+    max-width: 420px;
+    padding: 0 1.25rem;
+    margin-top: 1.25rem;
+    --iv-acento: #415980;
+    --iv-texto: #212B3A;
+    --iv-suave: rgba(33, 43, 58, .65);
+    --iv-borde: #C9D3E4;
+    --iv-fondo: #FFFFFF;
+    --iv-radio: 14px;
+}
+#iv-rsvp .iv-hola {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.55rem;
+    color: #303C4F;
+}
+/* "Confirmar" usa el mismo botón azul de la invitación; "No podré asistir" va en contorno */
+#iv-rsvp .iv-btn { width: 100%; justify-content: center; }
+#iv-rsvp .iv-btn.iv-alt {
+    background: transparent !important;
+    color: #303C4F !important;
+    border: 1px solid #8596B2 !important;
+    box-shadow: none !important;
+}
+#iv-rsvp .iv-ok { background: linear-gradient(135deg, #303C4F 0%, #8596B2 100%); }
+/* Invitado con enlace personal: la cantidad ya viene fijada, no se elige */
+#iv-rsvp.iv-cant-fija .iv-step,
+#iv-rsvp.iv-cant-fija .iv-h:has(+ .iv-step) { display: none; }

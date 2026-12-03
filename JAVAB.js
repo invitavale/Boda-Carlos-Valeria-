@@ -237,6 +237,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeCountdown();
     initializeCarousel();
     initializeGuestGreeting();
+    initializeCantidadFija();
     setupIntroEnvelope();
 
     setupMusic();
@@ -438,11 +439,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Funciones de los botones
-// Nota: esta es una plantilla de ejemplo, así que los botones de
-// "¿Cómo llegar?", "Subir Fotos" y "Confirmar Asistencia" no llevan a
-// ningún enlace real todavía. Cuando se use para una boda real, basta con
-// reemplazar cada URL de ejemplo por el enlace definitivo (Google Maps,
-// álbum de fotos compartido, formulario de RSVP, etc.).
 function openLocation(location) {
     const urls = {
         // PENDIENTE: poner los enlaces de Google Maps de los lugares reales
@@ -455,12 +451,11 @@ function openLocation(location) {
     }
 }
 
-// Álbum compartido de Google Fotos (antes: https://photos.app.goo.gl/p9PGQHWrvLG1Bpj28)
-// PENDIENTE: álbum compartido de José y Beliza
-const PHOTO_ALBUM_URL = 'https://photos.google.com/';
+// Álbum compartido de Google Fotos de Carlos y Valeria
+const PHOTO_ALBUM_URL = 'https://photos.app.goo.gl/EkysbgxKoxByJSGq7';
 
 function sharePhotos() {
-    // Plantilla de muestra: el botón no abre nada
+    window.open(PHOTO_ALBUM_URL, '_blank', 'noopener');
 }
 
 // Código de vestimenta: imagen flotante (vive en regalo-modal.js)
@@ -485,12 +480,6 @@ function closeTipsModal() {
 // Regalos: el modal (datos bancarios / mesa de regalos) vive en regalo-modal.js
 function showGifts() {
     if (window.openGiftModal) window.openGiftModal();
-}
-
-// Confirmación de asistencia (Google Form)
-// (antes: https://docs.google.com/forms/d/e/1FAIpQLSdIYoM33yAkMmS4DZCRVmO9_IE0gZT4eEw8cV0r2PgWlYE0Ag/viewform?usp=header)
-function confirmAttendance() {
-    // Plantilla de muestra: el botón no abre nada
 }
 
 // Sistema de Toast
@@ -539,23 +528,46 @@ function ivNombreBonito(n) {
     return String(n || '').trim().toLowerCase().replace(/(^|[\s.-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 }
 
+function ivPintarTicket(inv) {
+    if (!inv || !inv.nombre) return;
+    const miembros = (inv.miembros || []).map(m => m.nombre).filter(Boolean);
+    const nombres = (miembros.length ? miembros : String(inv.nombre).split(/\s*(?:,|\sy\s|&)\s*/i))
+        .map(ivNombreBonito).filter(Boolean);
+    const p = new URLSearchParams();
+    p.set('invitados', nombres.join(','));
+    if (inv.pases) p.set('pases', inv.pases);
+    initializeGuestGreetingDesde(p);
+}
+
 function initializeGuestGreeting() {
     const codigo = new URLSearchParams(window.location.search).get('i');
     if (!codigo) return initializeGuestGreetingDesde(new URLSearchParams(window.location.search));
-    ivRpc('rsvp_get_invitado', { p_event: IV_EVENTO, p_codigo: codigo })
-        .then(inv => {
-            if (!inv || !inv.nombre) return;
-            const miembros = (inv.miembros || []).map(m => m.nombre).filter(Boolean);
-            const nombres = (miembros.length ? miembros : String(inv.nombre).split(/\s*(?:,|\sy\s|&)\s*/i))
-                .map(ivNombreBonito).filter(Boolean);
-            const p = new URLSearchParams();
-            p.set('invitados', nombres.join(','));
-            if (inv.pases) p.set('pases', inv.pases);
-            initializeGuestGreetingDesde(p);
-        })
-        .catch(() => {});
-    // "Quién vio la invitación" en el panel
-    ivRpc('rsvp_registrar_vista', { p_event: IV_EVENTO, p_codigo: codigo, p_dispositivo: navigator.userAgent }).catch(() => {});
+    // El script compartido (invitavale-rsvp.js) ya lee el invitado y registra
+    // "quién vio la invitación"; aquí solo se pinta el ticket con sus datos.
+    if (window.InvitavaleRSVP && window.InvitavaleRSVP.listo) {
+        window.InvitavaleRSVP.listo.then(ivPintarTicket).catch(() => {});
+    } else {
+        ivRpc('rsvp_get_invitado', { p_event: IV_EVENTO, p_codigo: codigo }).then(ivPintarTicket).catch(() => {});
+    }
+}
+
+// Confirmación: el invitado con enlace personal ya trae su cantidad de pases,
+// así que no se le pregunta cuántos van; solo "Confirmar" / "No podré asistir"
+// y el mensaje. Se fija la cantidad a sus pases y se oculta el selector.
+function initializeCantidadFija() {
+    const caja = document.getElementById('iv-rsvp');
+    if (!caja || !window.InvitavaleRSVP) return;
+    const fijar = () => {
+        const g = window.InvitavaleRSVP.invitado;
+        const individual = g && !(g.miembros && g.miembros.length) && g.pases > 1;
+        caja.classList.toggle('iv-cant-fija', !!individual);
+        if (!individual) return;
+        const out = caja.querySelector('.iv-step output');
+        const mas = caja.querySelector('.iv-step [data-x="mas"]');
+        if (out && mas && parseInt(out.textContent, 10) < g.pases) mas.click();
+    };
+    new MutationObserver(fijar).observe(caja, { childList: true, subtree: true, characterData: true });
+    window.InvitavaleRSVP.listo.then(fijar).catch(() => {});
 }
 
 function initializeGuestGreetingDesde(params) {
